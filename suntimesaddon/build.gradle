@@ -92,6 +92,15 @@ android {
             targetSdkVersion 34
             versionNameSuffix "-api34"
         }
+        api35 {
+            dimension "api"
+            if (targetVersion >= 35) {
+                compileSdk 35
+            }
+            //noinspection ExpiredTargetSdkVersion,OldTargetApi
+            targetSdkVersion 35
+            versionNameSuffix "-api35"
+        }
     }
     configurations {
         supportlibApi28Implementation {}
@@ -99,6 +108,7 @@ android {
         androidxApi30Implementation {}
         androidxApi33Implementation {}
         androidxApi34Implementation {}
+        androidxApi35Implementation {}
     }
 
     if (targetVersion >= 34)
@@ -111,11 +121,12 @@ android {
 
                     } else if (targetVersion != null) {
                         if ((variant.name.contains("Api28") && targetVersion != 28) || (variant.name.contains("Api30") && targetVersion != 30)
-                                || (variant.name.contains("Api33") && targetVersion != 33) || (variant.name.contains("Api34") && targetVersion != 34)) {
+                                || (variant.name.contains("Api33") && targetVersion != 33) || (variant.name.contains("Api34") && targetVersion != 34)
+                                || (variant.name.contains("Api35") && targetVersion != 35)) {
                             variant.enable = false
                         }
                     }
-                } else if (!useAndroidX && (variant.name.contains("androidx") || variant.name.contains("Api30") || variant.name.contains("Api33") || variant.name.contains("Api34"))) {
+                } else if (!useAndroidX && (variant.name.contains("androidx") || variant.name.contains("Api30") || variant.name.contains("Api33") || variant.name.contains("Api34") || variant.name.contains("Api35"))) {
                     variant.enable = false
                 }
             })
@@ -130,11 +141,12 @@ android {
 
                 } else if (targetVersion != null) {
                     if ((names.contains("api28") && targetVersion != 28) || (names.contains("api30") && targetVersion != 30)
-                            || (names.contains("api33") && targetVersion != 33) || (names.contains("api34") && targetVersion != 34)) {
+                            || (names.contains("api33") && targetVersion != 33) || (names.contains("api34") && targetVersion != 34)
+                            || (names.contains("api35") && targetVersion != 35)) {
                         setIgnore(true)
                     }
                 }
-            } else if (!useAndroidX && (names.contains("androidx") || names.contains("api30") || names.contains("api33") || names.contains("api34"))) {
+            } else if (!useAndroidX && (names.contains("androidx") || names.contains("api30") || names.contains("api33") || names.contains("api34") || names.contains("api35"))) {
                 setIgnore(true)
             }
         }
@@ -170,6 +182,10 @@ dependencies {
     androidxApi34Implementation 'com.google.android.material:material:1.6.1'
     androidxApi34Implementation 'androidx.appcompat:appcompat:1.6.1'
     androidxApi34Implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    androidxApi35Implementation 'com.google.android.material:material:1.6.1'
+    androidxApi35Implementation 'androidx.appcompat:appcompat:1.6.1'
+    androidxApi35Implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
     testImplementation 'junit:junit:4.12'
 
