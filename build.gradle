@@ -10,11 +10,11 @@ buildscript {
         if (project.properties['android.useAndroidX'].toBoolean())
         {
             def targetVersion = project.properties['android.targetVersion'] != null ? project.properties['android.targetVersion'].toInteger() : null
-            if (targetVersion == null || targetVersion >= 35) {
+            if (targetVersion != null && targetVersion >= 35) {
+                classpath 'com.android.tools.build:gradle:8.9.2'
+            } else if (targetVersion != null && targetVersion >= 34) {
                 classpath 'com.android.tools.build:gradle:8.5.2'
-            } else if (targetVersion >= 34) {
-                classpath 'com.android.tools.build:gradle:8.5.2'
-            } else if (targetVersion >= 33) {
+            } else if (targetVersion == null || targetVersion >= 33) {
                 classpath 'com.android.tools.build:gradle:7.2.2'
             } else if (targetVersion >= 32) {
                 classpath 'com.android.tools.build:gradle:7.1.3'

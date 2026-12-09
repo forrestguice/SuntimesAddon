@@ -184,10 +184,10 @@ dependencies {
     androidxApi34Implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
     androidxApi35Implementation 'com.google.android.material:material:1.6.1'
-    androidxApi35Implementation 'androidx.appcompat:appcompat:1.6.1'
-    androidxApi35Implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    androidxApi35Implementation 'androidx.appcompat:appcompat:1.6.1'                                // 1.7.0 (2024-05-29) requires Java 17, minapi 21+
+    androidxApi35Implementation 'androidx.constraintlayout:constraintlayout:2.1.4'                  // 2.2.0 (2024-10-30) requires minapi 21+
 
-    testImplementation 'junit:junit:4.12'
+    testImplementation 'junit:junit:4.13.2'
 
     Boolean useAndroidX = project.properties['android.useAndroidX'].toBoolean();
     def targetVersion = project.properties['android.targetVersion'] != null ? project.properties['android.targetVersion'].toInteger() : null
@@ -195,7 +195,7 @@ dependencies {
     if (useAndroidX) {
         if (targetVersion == null || targetVersion >= 33) {
             androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-            androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+            androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'                  // 3.6.0 requires minapi 19+
         } else {
             androidTestImplementation 'androidx.test.ext:junit:1.1.1'
             androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
