@@ -21,6 +21,7 @@ package com.forrestguice.suntimes.addonexample;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -43,9 +44,15 @@ import com.forrestguice.suntimes.annotation.Nullable;
 import com.forrestguice.suntimes.themes.SuntimesThemeContract;
 import com.forrestguice.suntimes.themes.ThemeHelper;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity
 {
@@ -65,7 +72,9 @@ public class MainActivity extends AppCompatActivity
         if (suntimesInfo.appTheme != null) {    // override the theme
             setTheme(suntimesInfo.appTheme.equals(SuntimesInfo.THEME_LIGHT) ? R.style.AppTheme_Light : R.style.AppTheme_Dark);
         }
+        initEdgeToEdge();
         setContentView(R.layout.activity_main);
+        applyEdgeToEdgeInsets();
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -95,6 +104,31 @@ public class MainActivity extends AppCompatActivity
                 @Override
                 public void onClick(View view) {
                     throw new RuntimeException("Crash Test!");
+                }
+            });
+        }
+    }
+
+    protected void initEdgeToEdge() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        }
+    }
+
+    protected void applyEdgeToEdgeInsets()
+    {
+        if (Build.VERSION.SDK_INT >= 29)
+        {
+            View layout = findViewById(R.id.layout_mainActivity);
+            ViewCompat.setOnApplyWindowInsetsListener(layout, new OnApplyWindowInsetsListener()
+            {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat windowInsets)
+                {
+                    Insets i = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    layout.setPadding(0, i.top, 0, i.bottom);
+                    return WindowInsetsCompat.CONSUMED;
                 }
             });
         }
