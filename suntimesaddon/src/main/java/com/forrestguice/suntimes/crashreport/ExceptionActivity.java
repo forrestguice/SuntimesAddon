@@ -77,8 +77,10 @@ public class ExceptionActivity extends ExceptionActivity0
             return;
         }
 
+        initEdgeToEdge();
         setContentView(R.layout.activity_exception);
         initViews(this);
+        applyEdgeToEdgeInsets(R.id.layout_crashActivity);
     }
 
     @SuppressLint("SetTextI18n")

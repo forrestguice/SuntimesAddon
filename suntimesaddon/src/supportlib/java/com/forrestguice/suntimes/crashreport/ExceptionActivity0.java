@@ -18,5 +18,11 @@
 package com.forrestguice.suntimes.crashreport;
 
 public class ExceptionActivity0 extends android.support.v7.app.AppCompatActivity {
-    /* EMPTY */
+    protected void initEdgeToEdge() {
+        /* EMPTY */
+    }
+
+    protected void applyEdgeToEdgeInsets(int viewResID) {
+        /* EMPTY */
+    }
 }
