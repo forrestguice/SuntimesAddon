@@ -158,7 +158,7 @@ public class CalendarHelper
      * @param calendarName calendar name
      * @return String[3] {title, desc, location} (elements will be null if undefined)
      */
-    public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
+    public static String[] queryCalendarTemplate(@NonNull Context context, @NonNull String calendarName)
     {
         String[] elements = new String[3];
         ContentResolver resolver = context.getContentResolver();
@@ -187,6 +187,44 @@ public class CalendarHelper
             }
         }
         return elements;
+    }
+
+    /**
+     * Retrieves user-defined calendar strings from SuntimesCalendars (if defined).
+     * @param context used by contentResolver
+     * @param calendarName calendar name
+     * @return String[] (or null if undefined)
+     */
+    @Nullable
+    public static String[] queryCalendarTemplateStrings(@NonNull Context context, @NonNull String calendarName)
+    {
+        String[] strings = null;
+        ContentResolver resolver = context.getContentResolver();
+        if (resolver != null)
+        {
+            Uri uri = Uri.parse("content://" + AUTHORITY + "/" + CalendarEventTemplateContract.QUERY_STRINGS + "/" + calendarName);
+            try {
+                Cursor cursor = resolver.query(uri, CalendarEventTemplateContract.QUERY_STRINGS_PROJECTION, null, null, null);
+                if (cursor != null)
+                {
+                    strings = new String[cursor.getCount()];
+                    int c = 0;
+                    cursor.moveToFirst();
+                    while (!cursor.isAfterLast())
+                    {
+                        int i_template_strings = cursor.getColumnIndex(CalendarEventTemplateContract.COLUMN_TEMPLATE_STRINGS);
+                        strings[c] = (i_template_strings >= 0 ? cursor.getString(i_template_strings) : null);
+                        cursor.moveToNext();
+                        c++;
+                    }
+                    cursor.close();
+                }
+
+            } catch (SecurityException e) {
+                Log.e("CalendarHelper", "queryCalendarTemplate: Unable to access " + AUTHORITY + "! " + e);
+            }
+        }
+        return strings;
     }
 
     /**
