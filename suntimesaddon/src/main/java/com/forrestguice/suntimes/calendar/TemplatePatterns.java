@@ -87,16 +87,19 @@ public enum TemplatePatterns
         return values;
     }
 
-    public static String replaceSubstitutions(@Nullable String pattern, ContentValues values)
+    public static String replaceSubstitutions(@Nullable String pattern, ContentValues values) {
+        return replaceSubstitutions(TemplatePatterns.values(), pattern, values);
+    }
+
+    public static String replaceSubstitutions(Enum<?>[] patterns, @Nullable String pattern, ContentValues values)
     {
         String displayString = pattern;
         if (pattern != null)
         {
-            TemplatePatterns[] patterns = TemplatePatterns.values();
             //noinspection ForLoopReplaceableByForEach
             for (int i=0; i<patterns.length; i++)
             {
-                String p = patterns[i].getPattern();
+                String p = patterns[i].toString();
                 String v = values.getAsString(p);
                 displayString = displayString.replaceAll(p, ((v != null) ? v : ""));
             }
