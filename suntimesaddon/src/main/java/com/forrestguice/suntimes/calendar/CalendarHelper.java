@@ -63,6 +63,8 @@ public class CalendarHelper
     public static final String COLUMN_CALENDAR_TEMPLATE_DESCRIPTION = "template_description";   // String (template description element)
     public static final String COLUMN_CALENDAR_TEMPLATE_LOCATION = "template_location";         // String (template location element)
     public static final String COLUMN_CALENDAR_TEMPLATE_STRINGS = "template_strings";           // String (template strings)
+    public static final String COLUMN_CALENDAR_TEMPLATE_FLAGS = "template_flags";               // bool as String (template flags)
+    public static final String COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS = "template_flag_labels";   // String (flag labels)
 
     public static final String QUERY_CALENDAR_INFO = "calendarInfo";
     public static final String[] QUERY_CALENDAR_INFO_PROJECTION = new String[] {
@@ -72,6 +74,9 @@ public class CalendarHelper
 
     public static final String QUERY_CALENDAR_TEMPLATE_STRINGS = "calendarTemplateStrings";
     public static final String[] QUERY_CALENDAR_TEMPLATE_STRINGS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_STRINGS };
+
+    public static final String QUERY_CALENDAR_TEMPLATE_FLAGS = "calendarTemplateFlags";
+    public static final String[] QUERY_CALENDAR_TEMPLATE_FLAGS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_FLAGS, COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS };
 
     public static final String QUERY_CALENDAR_CONTENT = "calendarContent";
     public static final String[] QUERY_CALENDAR_CONTENT_PROJECTION = new String[] {
@@ -207,6 +212,46 @@ public class CalendarHelper
                     {
                         case CalendarEventTemplateContract.COLUMN_TEMPLATE_STRINGS:
                             row[j] = values[i];
+                            break;
+
+                        default:
+                            row[j] = null;
+                            break;
+                    }
+                }
+                cursor.addRow(row);
+            }
+        }
+        return cursor;
+    }
+
+    /**
+     * @param values array of flags
+     * @param labels array of flags labels
+     * @return a MatrixCursor of template flags
+     */
+    public static Cursor createTemplateFlagsCursor(@Nullable boolean[] values, @Nullable String[] labels) {
+        return createTemplateFlagsCursor(values, labels, null);
+    }
+    public static Cursor createTemplateFlagsCursor(@Nullable boolean[] values, @Nullable String[] labels, @Nullable String[] projection)
+    {
+        String[] columns = (projection != null ? projection : QUERY_CALENDAR_TEMPLATE_FLAGS_PROJECTION);
+        MatrixCursor cursor = new MatrixCursor(columns);
+        if (values != null && values.length > 0)
+        {
+            for (int i=0; i<values.length; i++)
+            {
+                Object[] row = new Object[columns.length];
+                for (int j=0; j<columns.length; j++)
+                {
+                    switch (columns[j])
+                    {
+                        case CalendarEventTemplateContract.COLUMN_TEMPLATE_FLAGS:
+                            row[j] = Boolean.toString(values[i]);
+                            break;
+
+                        case CalendarEventTemplateContract.COLUMN_TEMPLATE_FLAG_LABELS:
+                            row[j] = labels[i];
                             break;
 
                         default:
