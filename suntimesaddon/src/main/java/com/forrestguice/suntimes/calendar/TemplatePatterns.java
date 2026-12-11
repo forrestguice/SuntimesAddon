@@ -29,13 +29,19 @@ public enum TemplatePatterns
     pattern_cal("%cal"),
     pattern_summary("%summary"),
     pattern_color("%color"),
+
+    pattern_event("%M"),
+    pattern_em("%em"),
+
     pattern_loc("%loc"),
     pattern_lat("%lat"),
     pattern_lon("%lon"),
     pattern_lel("%lel"),
-    pattern_event("%M"),
+
     pattern_dist("%dist"),
-    pattern_illum("%i"),
+    pattern_illum("%illum"),
+    pattern_phase("%phase"),
+
     pattern_percent("%%");
 
     private final String pattern;
