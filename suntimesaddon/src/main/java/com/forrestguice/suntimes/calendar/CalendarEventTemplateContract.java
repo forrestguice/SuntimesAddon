@@ -26,6 +26,7 @@ package com.forrestguice.suntimes.calendar;
  * content://[AUTHORITY]/templates                 .. get list of all calendars with templates (multiple rows (string-array))
  * content://[AUTHORITY]/template/[calendarName]   .. get template for given calendar (one row of template elements)
  * content://[AUTHORITY]/strings/[calendarName]    .. get template strings for given calendar (multiple rows (string-array))
+ * content://[AUTHORITY]/flags/[calendarName]      .. get template flags for given calendar (multiple rows (bool-array, string-array))
  *
  * The `template` and `strings` queries return an empty result if values are still undefined (defaults).
  */
@@ -34,9 +35,10 @@ public interface CalendarEventTemplateContract
     String AUTHORITY_ROOT = "com.forrestguice.suntimescalendars";
     String AUTHORITY_ID = "template.provider";
     String AUTHORITY = AUTHORITY_ROOT + "." + AUTHORITY_ID;
+
     String READ_PERMISSION = "suntimes.permission.READ_CALCULATOR";
-    String VERSION_NAME = "v0.0.0";
-    int VERSION_CODE = 0;
+    String VERSION_NAME = "v0.0.1";
+    int VERSION_CODE = 1;
 
     /**
      * CONFIG
@@ -58,6 +60,8 @@ public interface CalendarEventTemplateContract
     String COLUMN_TEMPLATE_DESCRIPTION = "template_description";  // String (description element)
     String COLUMN_TEMPLATE_LOCATION = "template_location";        // String (location element)
     String COLUMN_TEMPLATE_STRINGS = "template_strings";          // String (template strings)
+    String COLUMN_TEMPLATE_FLAGS = "template_flags";              // boolean (template flags)
+    String COLUMN_TEMPLATE_FLAG_LABELS = "template_flag_labels";  // String (template flag labels)
 
     /**
      * content://[AUTHORITY]/templates                 .. get list of all calendars with templates
@@ -80,4 +84,13 @@ public interface CalendarEventTemplateContract
     String[] QUERY_STRINGS_PROJECTION = new String[] { COLUMN_TEMPLATE_CALENDAR,
             COLUMN_TEMPLATE_STRINGS
     };
+
+    /**
+     * content://[AUTHORITY]/flags/[calendarName]   .. get flags for given calendar
+     */
+    String QUERY_FLAGS = "flags";
+    String[] QUERY_FLAGS_PROJECTION = new String[] { COLUMN_TEMPLATE_CALENDAR,
+            COLUMN_TEMPLATE_FLAGS, COLUMN_TEMPLATE_FLAG_LABELS
+    };
+
 }
