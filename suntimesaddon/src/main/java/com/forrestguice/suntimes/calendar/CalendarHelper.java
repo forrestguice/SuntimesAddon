@@ -228,6 +228,44 @@ public class CalendarHelper
     }
 
     /**
+     * Retrieves user-defined calendar flags from SuntimesCalendars (if defined).
+     * @param context used by contentResolver
+     * @param calendarName calendar name
+     * @return boolean[] (or null if undefined)
+     */
+    @Nullable
+    public static boolean[] queryCalendarTemplateFlags(@NonNull Context context, @NonNull String calendarName)
+    {
+        boolean[] flags = null;
+        ContentResolver resolver = context.getContentResolver();
+        if (resolver != null)
+        {
+            Uri uri = Uri.parse("content://" + AUTHORITY + "/" + CalendarEventTemplateContract.QUERY_FLAGS + "/" + calendarName);
+            try {
+                Cursor cursor = resolver.query(uri, CalendarEventTemplateContract.QUERY_FLAGS_PROJECTION, null, null, null);
+                if (cursor != null)
+                {
+                    flags = new boolean[cursor.getCount()];
+                    int c = 0;
+                    cursor.moveToFirst();
+                    while (!cursor.isAfterLast())
+                    {
+                        int i = cursor.getColumnIndex(CalendarEventTemplateContract.COLUMN_TEMPLATE_FLAGS);
+                        flags[c] = (i >= 0 ? Boolean.parseBoolean(cursor.getString(i)) : true);
+                        cursor.moveToNext();
+                        c++;
+                    }
+                    cursor.close();
+                }
+
+            } catch (SecurityException e) {
+                Log.e("CalendarHelper", "queryCalendarTemplate: Unable to access " + AUTHORITY + "! " + e);
+            }
+        }
+        return flags;
+    }
+
+    /**
      * Creates a MatrixCursor containing template string values.
      * @param values array of template string values
      * @return a MatrixCursor of template string values
