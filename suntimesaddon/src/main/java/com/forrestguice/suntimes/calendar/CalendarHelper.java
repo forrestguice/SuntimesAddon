@@ -65,6 +65,8 @@ public class CalendarHelper
     public static final String COLUMN_CALENDAR_TEMPLATE_STRINGS = "template_strings";           // String (template strings)
     public static final String COLUMN_CALENDAR_TEMPLATE_FLAGS = "template_flags";               // bool as String (template flags)
     public static final String COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS = "template_flag_labels";   // String (flag labels)
+    public static final String COLUMN_CALENDAR_TEMPLATE_PATTERNS = "template_patterns";         // String (template pattern)
+    public static final String COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP = "template_pattern_help"; // String (pattern help)
 
     public static final String QUERY_CALENDAR_INFO = "calendarInfo";
     public static final String[] QUERY_CALENDAR_INFO_PROJECTION = new String[] {
@@ -77,6 +79,9 @@ public class CalendarHelper
 
     public static final String QUERY_CALENDAR_TEMPLATE_FLAGS = "calendarTemplateFlags";
     public static final String[] QUERY_CALENDAR_TEMPLATE_FLAGS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_FLAGS, COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS };
+
+    public static final String QUERY_CALENDAR_TEMPLATE_PATTERNS = "calendarTemplatePatterns";
+    public static final String[] QUERY_CALENDAR_TEMPLATE_PATTERNS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_PATTERNS, COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP };
 
     public static final String QUERY_CALENDAR_CONTENT = "calendarContent";
     public static final String[] QUERY_CALENDAR_CONTENT_PROJECTION = new String[] {
