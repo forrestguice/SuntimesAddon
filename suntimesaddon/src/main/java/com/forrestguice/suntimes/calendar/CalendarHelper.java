@@ -346,6 +346,46 @@ public class CalendarHelper
         return cursor;
     }
 
+    /**
+     * @param values array of patterns
+     * @param help array of pattern help
+     * @return a MatrixCursor of template patterns
+     */
+    public static Cursor createTemplatePatternsCursor(@Nullable String[] values, @Nullable String[] help) {
+        return createTemplatePatternsCursor(values, help, null);
+    }
+    public static Cursor createTemplatePatternsCursor(@Nullable String[] values, @Nullable String[] help, @Nullable String[] projection)
+    {
+        String[] columns = (projection != null ? projection : QUERY_CALENDAR_TEMPLATE_PATTERNS_PROJECTION);
+        MatrixCursor cursor = new MatrixCursor(columns);
+        if (values != null && values.length > 0)
+        {
+            for (int i=0; i<values.length; i++)
+            {
+                Object[] row = new Object[columns.length];
+                for (int j=0; j<columns.length; j++)
+                {
+                    switch (columns[j])
+                    {
+                        case CalendarHelper.COLUMN_CALENDAR_TEMPLATE_PATTERNS:
+                            row[j] = values[i];
+                            break;
+
+                        case CalendarHelper.COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP:
+                            row[j] = help[i];
+                            break;
+
+                        default:
+                            row[j] = null;
+                            break;
+                    }
+                }
+                cursor.addRow(row);
+            }
+        }
+        return cursor;
+    }
+
     public static String AUTHORITY = CalendarEventTemplateContract.AUTHORITY;
     public static void setAuthorityRoot(@NonNull String value) {
         AUTHORITY = value + "." + CalendarEventTemplateContract.AUTHORITY_ID;
