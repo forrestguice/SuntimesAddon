@@ -100,19 +100,31 @@ public class AddonHelper
     public static final String ACTIVITY_SETTINGS = SUNTIMES_PACKAGE + ".SuntimesSettingsActivity";
 
     /* FRAGMENT_SETTINGS_* are current fragment identifiers (Suntimes v0.15.2 (99+))  */
+    @Deprecated    // access to settings activity no longer supported Suntimes v0.17.0+
     public static final String FRAGMENT_SETTINGS_GENERAL = SUNTIMES_PACKAGE + ".settings.fragments.GeneralPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_ALARMS = SUNTIMES_PACKAGE + ".settings.fragments.AlarmPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_CALENDARS = SUNTIMES_PACKAGE + ".settings.fragments.CalendarPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_LOCALE = SUNTIMES_PACKAGE + ".settings.fragments.LocalePrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_PLACES = SUNTIMES_PACKAGE + ".settings.fragments.PlacesPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_UI = SUNTIMES_PACKAGE + ".settings.fragments.UIPrefsFragment";
 
     /* FRAGMENT_SETTINGS_*0 are legacy fragment identifiers (Suntimes v0.15.1 (98 and under)) */
+    @Deprecated   // access to settings activity no longer supported Suntimes v0.17.0+
     public static final String FRAGMENT_SETTINGS_GENERAL0 = ACTIVITY_SETTINGS + "$GeneralPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_ALARMS0 = ACTIVITY_SETTINGS + "$AlarmPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_CALENDARS0 = ACTIVITY_SETTINGS + "$CalendarPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_LOCALE0 = ACTIVITY_SETTINGS + "$LocalePrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_PLACES0 = ACTIVITY_SETTINGS + "$PlacesPrefsFragment";
+    @Deprecated
     public static final String FRAGMENT_SETTINGS_UI0 = ACTIVITY_SETTINGS + "$UIPrefsFragment";
 
     public static final String CATEGORY_SUNTIMES_ADDON = "suntimes.SUNTIMES_ADDON";
@@ -123,6 +135,9 @@ public class AddonHelper
 
     public static final String META_MENUITEM_TITLE = "SuntimesMenuItemTitle";
     public static final String META_ALARMPICK_TITLE = "SuntimesEventPickerTitle";
+
+    public static String SUNTIMES_CALENDARS_PACKAGE = "com.forrestguice.suntimescalendars";
+    public static final String ACTIVITY_CALENDARS_MAIN = SUNTIMES_PACKAGE + ".calendar.SuntimesCalendarActivity";
 
     /**
      * Main Activity
@@ -382,6 +397,16 @@ public class AddonHelper
     {
         String fragment = ((appCode >= 99) ? AddonHelper.FRAGMENT_SETTINGS_CALENDARS : AddonHelper.FRAGMENT_SETTINGS_CALENDARS0);
         AddonHelper.startSuntimesSettingsActivity(context, fragment);
+    }
+
+    /**
+     * SuntimesCalendars Addon
+     */
+    public static void startSuntimesCalendarsActivity(Context context) {
+        startActivity(context, intentForSuntimesCalendarsActivity());
+    }
+    public static Intent intentForSuntimesCalendarsActivity() {
+        return createIntent(SUNTIMES_CALENDARS_PACKAGE, ACTIVITY_CALENDARS_MAIN, Intent.ACTION_VIEW, null, null, Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
