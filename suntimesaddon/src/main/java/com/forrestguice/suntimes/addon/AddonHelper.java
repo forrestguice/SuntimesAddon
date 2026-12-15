@@ -138,6 +138,7 @@ public class AddonHelper
 
     public static String SUNTIMES_CALENDARS_PACKAGE = "com.forrestguice.suntimescalendars";
     public static final String ACTIVITY_CALENDARS_MAIN = SUNTIMES_PACKAGE + ".calendar.SuntimesCalendarActivity";
+    public static final String EXTRA_CALENDAR = "calendar";
 
     /**
      * Main Activity
@@ -403,10 +404,18 @@ public class AddonHelper
      * SuntimesCalendars Addon
      */
     public static void startSuntimesCalendarsActivity(Context context) {
-        startActivity(context, intentForSuntimesCalendarsActivity());
+        startActivity(context, intentForSuntimesCalendarsActivity(null));
     }
-    public static Intent intentForSuntimesCalendarsActivity() {
-        return createIntent(SUNTIMES_CALENDARS_PACKAGE, ACTIVITY_CALENDARS_MAIN, Intent.ACTION_VIEW, null, null, Intent.FLAG_ACTIVITY_NEW_TASK);
+    public static void startSuntimesCalendarsActivity(Context context, String calendar) {
+        startActivity(context, intentForSuntimesCalendarsActivity(calendar));
+    }
+    public static Intent intentForSuntimesCalendarsActivity(@Nullable String calendar)
+    {
+        Bundle extras = new Bundle();
+        if (calendar != null) {
+            extras.putString(EXTRA_CALENDAR, calendar);
+        }
+        return createIntent(SUNTIMES_CALENDARS_PACKAGE, ACTIVITY_CALENDARS_MAIN, Intent.ACTION_VIEW, extras, null, Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
