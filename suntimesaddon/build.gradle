@@ -17,8 +17,8 @@ android {
         //noinspection ExpiredTargetSdkVersion,OldTargetApi
         targetSdkVersion 28
 
-        versionCode 9
-        versionName "0.5.1"
+        versionCode 10
+        versionName "0.5.2"
     }
 
     buildTypes {
@@ -224,7 +224,7 @@ publishing {
         release(MavenPublication) {
             groupId 'com.forrestguice.suntimesaddon'
             artifactId 'suntimesaddon'
-            version '0.5.1'
+            version '0.5.2'
             artifact(sourceJar)
             artifact ("$buildDir/outputs/aar/suntimesaddon-release.aar") {
                 builtBy assemble
