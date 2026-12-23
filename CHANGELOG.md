@@ -1,5 +1,14 @@
 ~
 
+### v0.5.2 (2026-12-23)
+* adds support for "edge-to-edge".
+* updates SuntimesActionsContract to 2 (0.1.1).
+* updates CalendarEventTemplateContract to 1 (0.0.1).
+* updates CalendarHelper; template flags, template strings, and template patterns.
+* updates SuntimesAddon; helper methods for starting SuntimesCalendars.
+* updates build; support for targetSdKVersion 35; update gradle-wrapper (8.11.1), updates agp version (8.9.2).
+* fixes bug "snackbar background color not correctly applied with Material3 themes".
+
 ### v0.5.1 (2026-09-06)
 * adds `build-logic/localization` gradle plugin.
 * updates test `app` module to androidx.
